@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Production Line — Team Guideline v1</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0A0A0A;
+  --white: #F0EDE8;
+  --orange: #E8490F;
+  --green: #39FF14;
+  --blue: #3B8BEB;
+  --gray: #141414;
+  --gray2: #1E1E1E;
+  --gray3: #2A2A2A;
+  --gray4: #383838;
+  --dim: rgba(240,237,232,0.32);
+  --mid: rgba(240,237,232,0.65);
+  --fe: #E8490F;
+  --be: #3B8BEB;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--black); color: var(--white); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.6; min-height: 100vh; }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gray2);
+  display: flex; align-items: stretch;
+  padding: 0 48px;
+  gap: 0;
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px; letter-spacing: 0.08em;
+  color: var(--orange);
+  padding: 16px 24px 16px 0;
+  border-right: 1px solid var(--gray2);
+  margin-right: 8px;
+  white-space: nowrap;
+}
+.nav-tab {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dim);
+  padding: 0 20px;
+  cursor: pointer;
+  border: none; background: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.nav-tab:hover { color: var(--white); }
+.nav-tab.active { color: var(--white); border-bottom-color: var(--orange); }
+.nav-tab.active.be-tab { border-bottom-color: var(--blue); color: var(--blue); }
+.nav-tab.active.task-tab { border-bottom-color: var(--green); color: var(--green); }
+
+/* ── SECTIONS ── */
+.section { display: none; }
+.section.active { display: block; }
+
+/* ── PAGE HEADER ── */
+.page-header {
+  padding: 52px 64px 40px;
+  border-bottom: 1px solid var(--gray2);
+  display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 32px;
+}
+.page-title { font-family: 'Bebas Neue', sans-serif; font-size: 56px; letter-spacing: 0.04em; line-height: 1; }
+.page-title .accent-fe { color: var(--fe); }
+.page-title .accent-be { color: var(--be); }
+.page-title .accent-green { color: var(--green); }
+.page-meta { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--dim); letter-spacing: 0.18em; text-align: right; line-height: 2.2; text-transform: uppercase; }
+
+/* ── CONTENT GRID ── */
+.content { padding: 48px 64px 80px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--gray); border: 1px solid var(--gray2);
+  border-radius: 2px; padding: 24px 28px;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: var(--gray4); }
+.card.fe-card { border-left: 3px solid var(--fe); }
+.card.be-card { border-left: 3px solid var(--be); }
+.card.rule-card { border-left: 3px solid var(--green); }
+.card.warn-card { border-left: 3px solid var(--orange); background: rgba(232,73,15,0.04); }
+.card-label {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.card-label.fe { color: var(--fe); }
+.card-label.be { color: var(--be); }
+.card-label.green { color: var(--green); }
+.card-label.dim { color: var(--dim); }
+.card-title { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 0.04em; margin-bottom: 8px; }
+.card-body { font-size: 12.5px; color: var(--mid); line-height: 1.7; }
+.card-body strong { color: var(--white); font-weight: 500; }
+.card-body em { color: var(--green); font-style: normal; font-family: 'DM Mono', monospace; font-size: 11px; }
+
+/* ── SECTION HEADING ── */
+.section-heading {
+  display: flex; align-items: baseline; gap: 16px;
+  margin-bottom: 24px; padding-bottom: 16px;
+  border-bottom: 1px solid var(--gray2);
+}
+.sh-tag { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--orange); letter-spacing: 0.25em; text-transform: uppercase; }
+.sh-tag.be { color: var(--be); }
+.sh-tag.green { color: var(--green); }
+.sh-name { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 0.04em; }
+.sh-note { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--dim); letter-spacing: 0.15em; margin-left: auto; text-transform: uppercase; }
+
+/* ── TOOL ROW ── */
+.tool-row {
+  display: grid; grid-template-columns: 140px 80px 1fr auto;
+  align-items: center; gap: 20px;
+  padding: 14px 20px; background: var(--gray);
+  border: 1px solid var(--gray2); border-radius: 2px;
+  margin-bottom: 8px;
+  transition: border-color 0.15s;
+}
+.tool-row:hover { border-color: var(--gray4); }
+.tool-name { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--white); letter-spacing: 0.1em; }
+.tool-track {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  padding: 3px 10px; border-radius: 2px; letter-spacing: 0.1em;
+  text-align: center; white-space: nowrap;
+}
+.tool-track.fe { background: rgba(232,73,15,0.15); color: var(--fe); border: 1px solid rgba(232,73,15,0.3); }
+.tool-track.be { background: rgba(59,139,235,0.15); color: var(--be); border: 1px solid rgba(59,139,235,0.3); }
+.tool-track.both { background: rgba(57,255,20,0.08); color: var(--green); border: 1px solid rgba(57,255,20,0.2); }
+.tool-use { font-size: 12px; color: var(--mid); }
+.tool-limit { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--dim); text-align: right; white-space: nowrap; }
+.tool-limit span { color: var(--orange); }
+
+/* ── ANTI GRAVITY PRINCIPLES ── */
+.ag-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 32px; }
+.ag-card {
+  background: var(--gray); border: 1px solid var(--gray2);
+  border-radius: 2px; padding: 20px 22px; position: relative; overflow: hidden;
+}
+.ag-num {
+  font-family: 'Bebas Neue', sans-serif; font-size: 64px;
+  color: rgba(232,73,15,0.08); position: absolute; top: -8px; right: 12px;
+  letter-spacing: -0.02em; line-height: 1; pointer-events: none;
+}
+.ag-title { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 0.04em; margin-bottom: 8px; color: var(--fe); }
+.ag-body { font-size: 12px; color: var(--mid); line-height: 1.65; }
+.ag-code {
+  margin-top: 10px; padding: 8px 12px;
+  background: var(--gray2); border-radius: 2px;
+  font-family: 'DM Mono', monospace; font-size: 10px; color: var(--dim);
+  border-left: 2px solid var(--orange);
+}
+
+/* ── WORKFLOW STEPS ── */
+.workflow { display: flex; flex-direction: column; gap: 0; }
+.wf-step {
+  display: grid; grid-template-columns: 48px 1fr;
+  gap: 20px; position: relative;
+}
+.wf-step:not(:last-child)::after {
+  content: ''; position: absolute;
+  left: 23px; top: 44px; bottom: -8px;
+  width: 1px; background: var(--gray3); z-index: 0;
+}
+.wf-num {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--gray2); border: 1px solid var(--gray3);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--orange);
+  flex-shrink: 0; position: relative; z-index: 1;
+}
+.wf-content { padding: 12px 0 24px; }
+.wf-title { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--white); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
+.wf-body { font-size: 12.5px; color: var(--mid); line-height: 1.65; }
+.wf-body strong { color: var(--white); font-weight: 500; }
+.wf-tools { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.wf-tool-tag {
+  font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.08em;
+  padding: 2px 8px; border-radius: 2px;
+  background: var(--gray2); color: var(--dim); border: 1px solid var(--gray3);
+}
+
+/* ── RULES LIST ── */
+.rules-list { display: flex; flex-direction: column; gap: 8px; }
+.rule-item {
+  display: grid; grid-template-columns: 28px 1fr;
+  gap: 16px; align-items: start;
+  padding: 14px 18px; background: var(--gray);
+  border: 1px solid var(--gray2); border-radius: 2px;
+}
+.rule-n { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--orange); line-height: 1.2; }
+.rule-text { font-size: 13px; color: var(--mid); line-height: 1.6; padding-top: 2px; }
+.rule-text strong { color: var(--white); font-weight: 500; }
+
+/* ── BACKEND SPECIFIC ── */
+.schema-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.schema-table th {
+  font-family: 'DM Mono', monospace; font-size: 9px; color: var(--dim);
+  letter-spacing: 0.18em; text-transform: uppercase; text-align: left;
+  padding: 10px 14px; border-bottom: 1px solid var(--gray3);
+}
+.schema-table td { padding: 10px 14px; font-size: 12px; color: var(--mid); border-bottom: 1px solid var(--gray2); }
+.schema-table td:first-child { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--green); }
+.schema-table tr:last-child td { border-bottom: none; }
+.schema-table tr:hover td { background: var(--gray2); }
+
+.code-block {
+  background: var(--gray2); border: 1px solid var(--gray3);
+  border-left: 3px solid var(--be); border-radius: 2px;
+  padding: 14px 18px; margin-top: 10px;
+  font-family: 'DM Mono', monospace; font-size: 11px; color: var(--mid);
+  line-height: 1.7; white-space: pre-wrap; overflow-x: auto;
+}
+
+/* ── TASK BOARD ── */
+.board-controls {
+  display: flex; align-items: center; gap: 12px;
+  padding: 20px 64px; border-bottom: 1px solid var(--gray2);
+  background: var(--gray);
+  flex-wrap: wrap;
+}
+.board-filter-label { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--dim); letter-spacing: 0.18em; text-transform: uppercase; }
+.filter-btn {
+  font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.1em;
+  padding: 5px 14px; border-radius: 2px; cursor: pointer;
+  background: var(--gray2); color: var(--dim); border: 1px solid var(--gray3);
+  transition: all 0.15s; text-transform: uppercase;
+}
+.filter-btn:hover, .filter-btn.active { background: var(--orange); color: var(--black); border-color: var(--orange); }
+.add-task-btn {
+  margin-left: auto; font-family: 'DM Mono', monospace; font-size: 9px;
+  letter-spacing: 0.15em; padding: 8px 20px; background: var(--orange);
+  color: var(--black); border: none; border-radius: 2px; cursor: pointer;
+  text-transform: uppercase; font-weight: 500; transition: opacity 0.15s;
+}
+.add-task-btn:hover { opacity: 0.85; }
+
+.board {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0; min-height: calc(100vh - 200px);
+}
+.member-col { border-right: 1px solid var(--gray2); }
+.member-col:last-child { border-right: none; }
+.member-header {
+  padding: 18px 20px 16px;
+  border-bottom: 1px solid var(--gray2);
+  background: var(--gray);
+  position: sticky; top: 53px; z-index: 5;
+}
+.member-name-input {
+  font-family: 'Bebas Neue', sans-serif; font-size: 20px;
+  letter-spacing: 0.06em; color: var(--white);
+  background: none; border: none; outline: none;
+  width: 100%; cursor: text;
+}
+.member-name-input:focus { color: var(--orange); border-bottom: 1px solid var(--orange); }
+.member-stats { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--dim); letter-spacing: 0.15em; margin-top: 4px; }
+.member-stats span { color: var(--green); }
+
+.tasks-area { padding: 12px 12px 24px; min-height: 300px; }
+.task-card {
+  background: var(--gray); border: 1px solid var(--gray2);
+  border-radius: 2px; padding: 12px 14px; margin-bottom: 8px;
+  cursor: pointer; transition: border-color 0.15s, opacity 0.2s;
+  position: relative;
+}
+.task-card:hover { border-color: var(--gray4); }
+.task-card.done { opacity: 0.45; }
+.task-card.done .task-title { text-decoration: line-through; }
+.task-header-row { display: flex; align-items: flex-start; gap: 10px; }
+.task-check {
+  width: 16px; height: 16px; border: 1px solid var(--gray4);
+  border-radius: 2px; flex-shrink: 0; cursor: pointer;
+  margin-top: 2px; display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s, border-color 0.15s;
+}
+.task-check.checked { background: var(--green); border-color: var(--green); }
+.task-check.checked::after { content: '✓'; font-size: 10px; color: var(--black); font-weight: 700; }
+.task-title { font-size: 12.5px; color: var(--white); line-height: 1.5; flex: 1; }
+.task-delete {
+  font-size: 14px; color: var(--dim); cursor: pointer;
+  line-height: 1; padding: 0 2px;
+  transition: color 0.15s;
+}
+.task-delete:hover { color: var(--orange); }
+.task-meta { display: flex; gap: 6px; margin-top: 8px; align-items: center; }
+.task-tag {
+  font-family: 'DM Mono', monospace; font-size: 8px; letter-spacing: 0.1em;
+  padding: 2px 7px; border-radius: 2px; text-transform: uppercase;
+}
+.tag-fe { background: rgba(232,73,15,0.15); color: var(--fe); }
+.tag-be { background: rgba(59,139,235,0.15); color: var(--be); }
+.tag-sales { background: rgba(57,255,20,0.08); color: var(--green); }
+.tag-admin { background: var(--gray2); color: var(--dim); }
+.tag-c1 { background: rgba(240,237,232,0.06); color: rgba(240,237,232,0.5); border: 1px solid rgba(240,237,232,0.12); }
+.tag-c2 { background: rgba(232,73,15,0.1); color: rgba(232,73,15,0.7); }
+.tag-c3 { background: rgba(59,139,235,0.1); color: rgba(59,139,235,0.7); }
+.tag-c4 { background: rgba(57,255,20,0.08); color: rgba(57,255,20,0.7); }
+
+/* ── ADD TASK MODAL ── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.75); backdrop-filter: blur(4px);
+  align-items: center; justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--gray); border: 1px solid var(--gray3);
+  border-radius: 2px; padding: 32px; width: 480px;
+  max-width: 90vw;
+}
+.modal-title { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.04em; margin-bottom: 24px; }
+.form-row { margin-bottom: 16px; }
+.form-label { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--dim); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+.form-input, .form-select {
+  width: 100%; background: var(--gray2); border: 1px solid var(--gray3);
+  color: var(--white); padding: 10px 14px; border-radius: 2px;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 300;
+  outline: none; transition: border-color 0.15s;
+}
+.form-input:focus, .form-select:focus { border-color: var(--orange); }
+.form-select option { background: var(--gray2); }
+.modal-actions { display: flex; gap: 10px; margin-top: 24px; }
+.btn-primary {
+  flex: 1; background: var(--orange); color: var(--black);
+  border: none; padding: 12px; border-radius: 2px;
+  font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.15em;
+  text-transform: uppercase; cursor: pointer; font-weight: 500; transition: opacity 0.15s;
+}
+.btn-primary:hover { opacity: 0.85; }
+.btn-secondary {
+  background: none; color: var(--dim); border: 1px solid var(--gray3);
+  padding: 12px 20px; border-radius: 2px;
+  font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.15em;
+  text-transform: uppercase; cursor: pointer; transition: color 0.15s;
+}
+.btn-secondary:hover { color: var(--white); }
+
+/* ── SET TASKS ── */
+.set-task-grid { display: grid; grid-template-columns: 260px 1fr; gap: 0; min-height: 500px; }
+.phase-selector { border-right: 1px solid var(--gray2); padding: 24px 0; }
+.phase-option {
+  padding: 14px 28px; cursor: pointer;
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--dim); border-left: 2px solid transparent;
+  transition: all 0.15s;
+}
+.phase-option:hover { color: var(--white); background: var(--gray); }
+.phase-option.active { color: var(--orange); border-left-color: var(--orange); background: rgba(232,73,15,0.04); }
+.set-tasks-panel { padding: 24px 32px; }
+.set-task-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 16px; background: var(--gray);
+  border: 1px solid var(--gray2); border-radius: 2px;
+  margin-bottom: 8px; transition: border-color 0.15s;
+}
+.set-task-item:hover { border-color: var(--gray4); }
+.set-task-text { flex: 1; font-size: 12.5px; color: var(--mid); }
+.set-task-text strong { color: var(--white); font-weight: 500; }
+.assign-select {
+  background: var(--gray2); border: 1px solid var(--gray3);
+  color: var(--dim); padding: 5px 10px; border-radius: 2px;
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer;
+  outline: none;
+}
+.assign-select:focus { border-color: var(--orange); }
+.assign-btn {
+  background: none; border: 1px solid var(--gray3); color: var(--dim);
+  padding: 5px 12px; border-radius: 2px; cursor: pointer;
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  transition: all 0.15s;
+}
+.assign-btn:hover { border-color: var(--green); color: var(--green); }
+.assign-btn.assigned { border-color: var(--green); color: var(--green); background: rgba(57,255,20,0.06); }
+
+.spacer { height: 40px; }
+.full-width { grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">PROD LINE v1</div>
+  <button class="nav-tab active" onclick="showSection('overview', this)">Overview</button>
+  <button class="nav-tab" onclick="showSection('frontend', this)">Frontend</button>
+  <button class="nav-tab be-tab" onclick="showSection('backend', this)">Backend</button>
+  <button class="nav-tab task-tab" onclick="showSection('taskboard', this)">Task Board</button>
+  <button class="nav-tab task-tab" onclick="showSection('settasks', this)">Set Tasks</button>
+</nav>
+
+<!-- ════════════════════════════════════════ -->
+<!-- OVERVIEW -->
+<!-- ════════════════════════════════════════ -->
+<div id="overview" class="section active">
+  <div class="page-header">
+    <div>
+      <div class="page-title">PRODUCTION<br><span class="accent-fe">LINE</span> GUIDE</div>
+      <p style="font-size:13px;color:var(--mid);margin-top:12px;max-width:600px;line-height:1.7;">
+        This is your team's operating manual. Every build follows this process. No exceptions.
+        Frontend has its track. Backend has its track. The task board keeps everyone honest.
+      </p>
+    </div>
+    <div class="page-meta">
+      4 MEMBERS · FULL-STACK DELIVERY<br>
+      EGYPT MARKET · 2026<br>
+      FE: VIBE CODE · BE: N8N + SUPABASE<br>
+      TARGET: 4 CLIENTS + RETAINERS
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- THE STACK -->
+    <div class="section-heading">
+      <span class="sh-tag">01</span>
+      <span class="sh-name">THE FULL STACK MAP</span>
+      <span class="sh-note">Who uses what · for what · limits to watch</span>
+    </div>
+
+    <div style="margin-bottom:40px;">
+      <div class="tool-row" style="background:var(--gray2);border-color:var(--gray3);">
+        <span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--dim);letter-spacing:0.2em;text-transform:uppercase;">TOOL</span>
+        <span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--dim);letter-spacing:0.2em;text-transform:uppercase;">TRACK</span>
+        <span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--dim);letter-spacing:0.2em;text-transform:uppercase;">PRIMARY USE</span>
+        <span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--dim);letter-spacing:0.2em;text-transform:uppercase;">LIMIT / NOTE</span>
+      </div>
+      <div class="tool-row">
+        <span class="tool-name">CLAUDE</span>
+        <span class="tool-track both">BOTH</span>
+        <span class="tool-use">Component generation, code review, debugging, logic planning, prompting backend flows</span>
+        <span class="tool-limit">Watch context window — start fresh chats per component. <span>Don't dump entire codebase.</span></span>
+      </div>
+      <div class="tool-row">
+        <span class="tool-name">GEMINI PRO</span>
+        <span class="tool-track fe">FRONTEND</span>
+        <span class="tool-use">Copywriting, landing page text, hero headlines, SEO meta, email copy. Do NOT use for code — it hallucinates.</span>
+        <span class="tool-limit">Prompt with brand brief first. <span>1 clear output per prompt.</span></span>
+      </div>
+      <div class="tool-row">
+        <span class="tool-name">GOOGLE FLOW</span>
+        <span class="tool-track fe">FRONTEND</span>
+        <span class="tool-use">Initial design exploration, layout ideation, mood boards, style references before building</span>
+        <span class="tool-limit">Use for direction only. <span>Don't export code from it.</span></span>
+      </div>
+      <div class="tool-row">
+        <span class="tool-name">ANTI-GRAVITY</span>
+        <span class="tool-track fe">FRONTEND</span>
+        <span class="tool-use">UI framework for floating/depth components. Glassmorphism, layered cards, hover lifts. See Frontend tab for full principles.</span>
+        <span class="tool-limit"><span>Follow the 6 AG rules</span> — don't freestyle.</span>
+      </div>
+      <div class="tool-row">
+        <span class="tool-name">CANVA</span>
+        <span class="tool-track fe">FRONTEND</span>
+        <span class="tool-use">Export assets only — logos, icons, section graphics, social proof badges. PNG/SVG at 2x. Never design entire layouts here.</span>
+        <span class="tool-limit">Export at <span>300dpi / 2x scale</span> for web. Always WebP convert.</span>
+      </div>
+      <div class="tool-row">
+        <span class="tool-name">GITHUB</span>
+        <span class="tool-track both">BOTH</span>
+        <span class="tool-use">Version control, MCP server config, skills library, GitHub Projects for task tracking. Every client = 1 repo.</span>
+        <span class="tool-limit"><span>Commit after every working section.</span> Never push broken code to main.</span>
+      </div>
+      <div class="tool-row">
+        <span class="tool-name">SUPABASE</span>
+        <span class="tool-track be">BACKEND</span>
+        <span class="tool-use">Database, auth, storage, real-time. Schema-first always. RLS on every table. Free tier: 500MB DB, 1GB storage.</span>
+        <span class="tool-limit">Free tier: <span>2 projects max</span>. One per client or share staging.</span>
+      </div>
+      <div class="tool-row">
+        <span class="tool-name">N8N</span>
+        <span class="tool-track be">BACKEND</span>
+        <span class="tool-use">Automation: onboarding flows, payment hooks, email triggers, Supabase writes, WhatsApp notifications</span>
+        <span class="tool-limit">Self-host on <span>Railway (free tier)</span> to avoid n8n cloud costs.</span>
+      </div>
+      <div class="tool-row">
+        <span class="tool-name">PAYMOB</span>
+        <span class="tool-track be">BACKEND</span>
+        <span class="tool-use">Payment processing. Test mode until 1 week before delivery. Switch to live — confirm real txn before handoff.</span>
+        <span class="tool-limit"><span>Test mode ≠ live mode.</span> Always do a real 1 EGP test.</span>
+      </div>
+      <div class="tool-row">
+        <span class="tool-name">GITHUB PROJECTS</span>
+        <span class="tool-track both">BOTH</span>
+        <span class="tool-use"><strong style="color:var(--green)">★ RECOMMENDED FREE TRACKER</strong> — Kanban board, linked to your repos, free for all team sizes. Use alongside this Task Board.</span>
+        <span class="tool-limit">Already in your stack. <span>Zero new accounts needed.</span></span>
+      </div>
+    </div>
+
+    <!-- GOLDEN RULES -->
+    <div class="section-heading">
+      <span class="sh-tag">02</span>
+      <span class="sh-name">GOLDEN RULES</span>
+      <span class="sh-note">These apply to every build, always</span>
+    </div>
+    <div class="rules-list" style="margin-bottom:40px;">
+      <div class="rule-item">
+        <span class="rule-n">1</span>
+        <span class="rule-text"><strong>Assets before code.</strong> Kick-off checklist must be 100% complete — logo, copy, brand colours, photos — before a single component is built. Waiting on assets mid-build kills momentum and timeline.</span>
+      </div>
+      <div class="rule-item">
+        <span class="rule-n">2</span>
+        <span class="rule-text"><strong>Schema before frontend.</strong> The Supabase schema is agreed and documented before the frontend team touches any data-connected component. No guessing column names.</span>
+      </div>
+      <div class="rule-item">
+        <span class="rule-n">3</span>
+        <span class="rule-text"><strong>One person owns the client relationship.</strong> One Project Lead per client. All client communication goes through them. No 4-person WhatsApp groups with the client.</span>
+      </div>
+      <div class="rule-item">
+        <span class="rule-n">4</span>
+        <span class="rule-text"><strong>Revisions in the doc, not voice notes.</strong> Client feedback goes into the revision doc template. Voice notes don't get implemented. "Can you also add…" is quoted separately.</span>
+      </div>
+      <div class="rule-item">
+        <span class="rule-n">5</span>
+        <span class="rule-text"><strong>Full team QA before staging.</strong> All 4 members do the full user journey before the client sees anything. A bug the client finds is 10x worse than one you find yourself.</span>
+      </div>
+      <div class="rule-item">
+        <span class="rule-n">6</span>
+        <span class="rule-text"><strong>Domain goes live only after payment clears.</strong> No exceptions. Staging is free. The live URL is the delivery. 50% deposit before build, 50% before launch.</span>
+      </div>
+      <div class="rule-item">
+        <span class="rule-n">7</span>
+        <span class="rule-text"><strong>Commit after every working section.</strong> Frontend and backend both commit to GitHub after each completed, working piece. "I'll commit later" has killed more codebases than bugs.</span>
+      </div>
+      <div class="rule-item">
+        <span class="rule-n">8</span>
+        <span class="rule-text"><strong>Token discipline.</strong> Never dump an entire codebase into a prompt. Break it into components. One problem per AI conversation. Context bloat = hallucinations + wasted credits.</span>
+      </div>
+    </div>
+
+    <!-- FREE TOOL RECOMMENDATION -->
+    <div class="section-heading">
+      <span class="sh-tag green">03</span>
+      <span class="sh-name">FREE TASK TRACKING SETUP</span>
+      <span class="sh-note">Our recommendation · already in your stack</span>
+    </div>
+    <div class="grid-2" style="margin-bottom:8px;">
+      <div class="card rule-card">
+        <div class="card-label green">★ PRIMARY RECOMMENDATION</div>
+        <div class="card-title">GitHub Projects</div>
+        <div class="card-body">
+          You're already on GitHub. GitHub Projects gives you a free Kanban board linked directly to your repos and issues. Create one board per client. Columns: <em>Backlog → In Progress → Review → Done.</em>
+          <br><br>
+          <strong>How to set up:</strong> Go to your GitHub org → Projects → New Project → Board view. Add team members. Pin the board to your repo. Done.
+          <br><br>
+          No new logins. No new tool. No premium tier needed. Works for unlimited team members and projects on the free plan.
+        </div>
+      </div>
+      <div class="card" style="border-left:3px solid var(--blue);">
+        <div class="card-label" style="color:var(--blue);">BACKUP OPTION</div>
+        <div class="card-title">Notion Free Tier</div>
+        <div class="card-body">
+          If you want richer docs alongside tasks — meeting notes, client briefs, SOPs — use <strong>Notion free</strong>. It's unlimited pages for individuals and up to 10 guests. Use the Kanban template.
+          <br><br>
+          Best for: storing your boilerplate docs, client briefs, revision logs, and this guideline alongside tasks in one place.
+          <br><br>
+          <strong>Don't use both.</strong> Pick one and commit. Task chaos comes from split tools, not bad tools.
+        </div>
+      </div>
+    </div>
+    <div class="card warn-card">
+      <div class="card-body">
+        <strong>Also use this Task Board tab (in this file)</strong> for quick daily logging. It saves to your browser's local storage. Treat it as your daily scratchpad. GitHub Projects is the source of truth for the whole team.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════ -->
+<!-- FRONTEND -->
+<!-- ════════════════════════════════════════ -->
+<div id="frontend" class="section">
+  <div class="page-header">
+    <div>
+      <div class="page-title"><span class="accent-fe">FRONT</span><br>END TRACK</div>
+      <p style="font-size:13px;color:var(--mid);margin-top:12px;max-width:600px;line-height:1.7;">
+        Vibe code with intent. Every design decision follows the Anti-Gravity system.
+        Every tool has a specific job. Nothing is done twice.
+      </p>
+    </div>
+    <div class="page-meta">
+      TOOLS: CLAUDE · GEMINI PRO<br>
+      GOOGLE FLOW · ANTI-GRAVITY<br>
+      CANVA · GITHUB<br>
+      TARGET: 5 SECTIONS PER CLIENT
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ANTI GRAVITY PRINCIPLES -->
+    <div class="section-heading">
+      <span class="sh-tag fe">01</span>
+      <span class="sh-name">ANTI-GRAVITY DESIGN PRINCIPLES</span>
+      <span class="sh-note">6 rules · apply to every component you build</span>
+    </div>
+    <div class="ag-grid" style="margin-bottom:40px;">
+      <div class="ag-card">
+        <div class="ag-num">1</div>
+        <div class="ag-title">Everything Floats</div>
+        <div class="ag-body">Every card, modal, and container should feel lifted off the page. Use layered box-shadows — a soft ambient shadow + a tighter cast shadow.</div>
+        <div class="ag-code">box-shadow: 0 2px 8px rgba(0,0,0,0.4), 0 8px 32px rgba(0,0,0,0.25);</div>
+      </div>
+      <div class="ag-card">
+        <div class="ag-num">2</div>
+        <div class="ag-title">Depth Through Layers</div>
+        <div class="ag-body">Use z-index and background brightness to create depth. Background = darkest. Cards = mid. Tooltips/modals = lightest. Never reverse this.</div>
+        <div class="ag-code">bg: #0A0A0A → cards: #141414 → overlays: #1E1E1E</div>
+      </div>
+      <div class="ag-card">
+        <div class="ag-num">3</div>
+        <div class="ag-title">Glass & Blur</div>
+        <div class="ag-body">Nav, hero overlays, and sticky elements use frosted glass. backdrop-filter only. Don't fake it with opacity alone — it looks flat.</div>
+        <div class="ag-code">backdrop-filter: blur(12px); background: rgba(10,10,10,0.8);</div>
+      </div>
+      <div class="ag-card">
+        <div class="ag-num">4</div>
+        <div class="ag-title">Breathing Space</div>
+        <div class="ag-body">Padding is generous. Section padding minimum 80px top/bottom. Cards minimum 24px padding. Never let elements crowd — each needs visual air.</div>
+        <div class="ag-code">section: padding: 80px 64px; card: padding: 24px 28px;</div>
+      </div>
+      <div class="ag-card">
+        <div class="ag-num">5</div>
+        <div class="ag-title">Micro-Lifts on Hover</div>
+        <div class="ag-body">Every interactive element lifts 2-4px on hover with a shadow increase. Buttons, cards, links. The lift tells users "this is clickable."</div>
+        <div class="ag-code">transform: translateY(-3px); transition: transform 0.2s, box-shadow 0.2s;</div>
+      </div>
+      <div class="ag-card">
+        <div class="ag-num">6</div>
+        <div class="ag-title">One Gravity Point</div>
+        <div class="ag-body">Each section has ONE visual anchor — the element with the most visual weight. Usually the headline or hero image. Everything else orbits it. Never two equal weights.</div>
+        <div class="ag-code">Hero font: 72–96px. Supporting: 14–16px. Nothing in between dominates.</div>
+      </div>
+    </div>
+
+    <!-- VIBE CODING WORKFLOW -->
+    <div class="section-heading">
+      <span class="sh-tag fe">02</span>
+      <span class="sh-name">VIBE CODING WORKFLOW</span>
+      <span class="sh-note">One section at a time · commit when it works</span>
+    </div>
+    <div class="grid-2" style="margin-bottom:40px;">
+      <div class="workflow">
+        <div class="wf-step">
+          <div class="wf-num">1</div>
+          <div class="wf-content">
+            <div class="wf-title">Gather + Brief</div>
+            <div class="wf-body">Before touching any AI tool, have: client brand colours, logo (SVG), font choice, section copy from Gemini Pro, and reference screenshots from Google Flow. Write a 3-line brief: who is this for, what feeling should it give, what is the one action.</div>
+            <div class="wf-tools"><span class="wf-tool-tag">Google Flow</span><span class="wf-tool-tag">Gemini Pro</span><span class="wf-tool-tag">Canva</span></div>
+          </div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-num">2</div>
+          <div class="wf-content">
+            <div class="wf-title">Prompt Claude for the Component</div>
+            <div class="wf-body">One component per prompt. Include: framework, colour variables, AG rule to apply, and the 3-line brief. Paste the brand colours as CSS variables in the prompt. Never say "make it look good" — describe the exact effect.</div>
+            <div class="wf-tools"><span class="wf-tool-tag">Claude</span></div>
+          </div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-num">3</div>
+          <div class="wf-content">
+            <div class="wf-title">Review in Browser Immediately</div>
+            <div class="wf-body">Open in browser before editing anything. See it live. Note what's broken. Note what's nearly right. Do NOT fix 5 things at once — one issue per follow-up prompt.</div>
+            <div class="wf-tools"><span class="wf-tool-tag">Browser</span></div>
+          </div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-num">4</div>
+          <div class="wf-content">
+            <div class="wf-title">Asset Drop-in</div>
+            <div class="wf-body">Drop Canva exports into the component. Always use WebP format. Name assets descriptively: <em>hero-bg-client2.webp</em> not <em>image1.png</em>. Set explicit width/height on all images to prevent layout shift.</div>
+            <div class="wf-tools"><span class="wf-tool-tag">Canva</span></div>
+          </div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-num">5</div>
+          <div class="wf-content">
+            <div class="wf-title">Copy Paste-in</div>
+            <div class="wf-body">Take Gemini Pro's copy output and paste into the component. Read it out loud — if it sounds robotic, send it back to Gemini with "make this sound human and direct, like [brand name] is talking to [audience]."</div>
+            <div class="wf-tools"><span class="wf-tool-tag">Gemini Pro</span></div>
+          </div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-num">6</div>
+          <div class="wf-content">
+            <div class="wf-title">Commit to GitHub</div>
+            <div class="wf-body">Section is done and working? Commit with a clear message: <em>feat: hero section — client2 branding applied</em>. Never commit broken code. Never skip this step. This is your undo button.</div>
+            <div class="wf-tools"><span class="wf-tool-tag">GitHub</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <!-- TOKEN DISCIPLINE -->
+        <div class="card warn-card" style="margin-bottom:16px;">
+          <div class="card-label fe">Token & Credit Discipline</div>
+          <div class="card-title">Stay Efficient</div>
+          <div class="card-body">
+            <strong>Claude:</strong> One component per conversation. Start a new chat for each new section. Pasting your entire codebase wastes context and causes hallucinations.<br><br>
+            <strong>Gemini Pro:</strong> Use it for copy only. One brief per conversation. Always include brand voice + audience in the prompt, or the output is generic.<br><br>
+            <strong>Google Flow:</strong> Use it for visual direction only — screenshots and references. Don't iterate inside it endlessly. 3 explorations max, pick the direction, move to Claude.<br><br>
+            <strong>Canva:</strong> Export once at the right spec. Don't re-export 5 versions. Get the spec right before exporting: <em>1440px wide, PNG/WebP, 2x.</em>
+          </div>
+        </div>
+
+        <!-- SECTION CHECKLIST -->
+        <div class="card fe-card">
+          <div class="card-label fe">Per-Section Checklist</div>
+          <div class="card-title">Before Marking Done</div>
+          <div class="card-body">
+            <strong>□</strong> All AG rules applied (float, depth, breathing space)<br>
+            <strong>□</strong> Hover states on all interactive elements<br>
+            <strong>□</strong> All images are WebP, named correctly, have width/height<br>
+            <strong>□</strong> Copy is pasted in (not placeholder text)<br>
+            <strong>□</strong> Mobile responsive — test at 375px and 768px<br>
+            <strong>□</strong> No hardcoded colours — all using CSS variables<br>
+            <strong>□</strong> Committed to GitHub with clear commit message<br>
+            <strong>□</strong> Told the backend team what data this section needs
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOOL ASSIGNMENT BY TASK -->
+    <div class="section-heading">
+      <span class="sh-tag fe">03</span>
+      <span class="sh-name">TOOL ASSIGNMENT BY TASK</span>
+      <span class="sh-note">When to reach for what — no overlap, no waste</span>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-label fe">Design Direction</div>
+        <div class="card-title">Google Flow</div>
+        <div class="card-body">Layout exploration, style mood, visual references. Use <strong>before</strong> prompting Claude. 3 directions max. Pick one. Move on.</div>
+      </div>
+      <div class="card">
+        <div class="card-label fe">All Copy & Headlines</div>
+        <div class="card-title">Gemini Pro</div>
+        <div class="card-body">Hero text, feature descriptions, CTA text, email sequences, SEO meta. Always prompt with brand voice. Never use it for code.</div>
+      </div>
+      <div class="card">
+        <div class="card-label fe">Building Components</div>
+        <div class="card-title">Claude</div>
+        <div class="card-body">HTML/CSS/JS generation, React components, debugging, code review, responsive fixes. One clear problem per prompt.</div>
+      </div>
+      <div class="card">
+        <div class="card-label fe">Visual Assets</div>
+        <div class="card-title">Canva</div>
+        <div class="card-body">Logos, icons, section graphics, social proof elements. Export only. No designing full layouts. 2x resolution, WebP output.</div>
+      </div>
+      <div class="card">
+        <div class="card-label fe">Floating UI System</div>
+        <div class="card-title">Anti-Gravity</div>
+        <div class="card-body">Apply the 6 AG rules to every component Claude generates. It's not a separate tool — it's your design layer applied on top of every output.</div>
+      </div>
+      <div class="card">
+        <div class="card-label fe">Version Control + MCP</div>
+        <div class="card-title">GitHub</div>
+        <div class="card-body">Every client = one repo. Commit after every working section. Use GitHub MCP to give Claude context about your repo without pasting the whole codebase.</div>
+      </div>
+    </div>
+
+    <!-- SEO COPYWRITING -->
+    <div class="spacer"></div>
+    <div class="section-heading">
+      <span class="sh-tag fe">04</span>
+      <span class="sh-name">MODERN SEO COPYWRITING</span>
+      <span class="sh-note">AEO · GEO · SXO · AIO — run this checklist on every page</span>
+    </div>
+
+    <div class="card warn-card" style="margin-bottom:24px;">
+      <div class="card-body">
+        <strong>Old SEO is dead.</strong> Keyword density, exact-match anchors, thin copy — Google penalises all of it now. Every page you write for a client needs to hit all 4 modern layers: get found, get cited by AI, keep users engaged, and appear in AI overviews. Gemini Pro handles the drafting — you handle the checklist.
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:24px;">
+
+      <!-- AEO -->
+      <div class="card fe-card">
+        <div class="card-label fe">AEO — Answer Engine Optimization</div>
+        <div class="card-title">Be The Answer</div>
+        <div class="card-body" style="margin-bottom:12px;">Structure content so Google picks it as the direct answer — featured snippets, People Also Ask, voice results.</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--orange);flex-shrink:0;"> Each main question answered in 40–60 words directly below the question heading</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--orange);flex-shrink:0;"> Page has at least one clear definition block (What is X? → one sentence answer)</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--orange);flex-shrink:0;"> FAQ section present with at least 5 real user questions</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--orange);flex-shrink:0;"> Headings written as questions (H2: "How does X work?") not just topics ("Features")</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--orange);flex-shrink:0;"> No answer is buried — key info in first 100 words of each section</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--orange);flex-shrink:0;"> Lists and tables used where answers are comparative or stepped</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--orange);flex-shrink:0;"> Schema markup added (FAQ schema, How-To schema where relevant)</label>
+        </div>
+      </div>
+
+      <!-- GEO -->
+      <div class="card fe-card">
+        <div class="card-label fe">GEO — Generative Engine Optimization</div>
+        <div class="card-title">Get Cited by AI</div>
+        <div class="card-body" style="margin-bottom:12px;">Write so ChatGPT, Perplexity, and Gemini reference your client's platform when users ask related questions.</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--orange);flex-shrink:0;"> Brand name + core service stated clearly in first paragraph (entity anchoring)</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--orange);flex-shrink:0;"> Factual, cited statistics included (AI models prefer verifiable claims)</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--orange);flex-shrink:0;"> Author or brand expertise signals present (who wrote this, why they know)</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--orange);flex-shrink:0;"> Content answers the broader topic, not just the keyword (topical completeness)</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--orange);flex-shrink:0;"> Unique data, results, or case study numbers from the client's actual product</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--orange);flex-shrink:0;"> No fluff sentences — every sentence adds a fact, proof, or answer</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--orange);flex-shrink:0;"> Content is quotable — key claims can be pulled as standalone sentences</label>
+        </div>
+      </div>
+
+      <!-- SXO -->
+      <div class="card" style="border-left:3px solid var(--blue);">
+        <div class="card-label be">SXO — Search Experience Optimization</div>
+        <div class="card-title">Keep Them On The Page</div>
+        <div class="card-body" style="margin-bottom:12px;">Google ranks based on what users DO after clicking. Copy + design must work together to kill the bounce rate.</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--blue);flex-shrink:0;"> Hero headline matches the search intent (what they searched = what they see)</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--blue);flex-shrink:0;"> Page loads in under 3 seconds (Core Web Vitals pass)</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--blue);flex-shrink:0;"> Above-fold content gives a clear reason to scroll (no dead space)</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--blue);flex-shrink:0;"> Copy broken into scannable chunks — no wall-of-text paragraphs</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--blue);flex-shrink:0;"> At least one interactive element in first scroll (video, calculator, demo)</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--blue);flex-shrink:0;"> CTA appears within first 2 scrolls — not buried at the bottom</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--blue);flex-shrink:0;"> Internal links keep users exploring (related sections, related features)</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--blue);flex-shrink:0;"> Mobile reading experience tested — line length, font size, tap targets</label>
+        </div>
+      </div>
+
+      <!-- AIO -->
+      <div class="card" style="border-left:3px solid var(--green);">
+        <div class="card-label green">AIO — AI Overview Optimization</div>
+        <div class="card-title">Own The AI Summary Box</div>
+        <div class="card-body" style="margin-bottom:12px;">Target Google's AI Overview panel — the AI-generated box now appearing above all organic results on most queries.</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--green);flex-shrink:0;"> Page has a clear, single topic — no multi-topic pages trying to rank for everything</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--green);flex-shrink:0;"> Meta title and H1 are identical in intent (not just keyword-matched)</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--green);flex-shrink:0;"> First 150 words summarise the entire page's value — like an abstract</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--green);flex-shrink:0;"> E-E-A-T signals present: Experience, Expertise, Authority, Trust markers</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--green);flex-shrink:0;"> Content updated date visible (Google favours fresh, dated content)</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--green);flex-shrink:0;"> Structured data / JSON-LD schema implemented (Article, Product, or LocalBusiness)</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--green);flex-shrink:0;"> No duplicate content — every page is unique, even if similar services</label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);cursor:pointer;"><input type="checkbox" style="margin-top:3px;accent-color:var(--green);flex-shrink:0;"> Page is indexed and submitted to Google Search Console</label>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- GEMINI PROMPT TEMPLATE -->
+    <div class="card" style="border-left:3px solid var(--orange);">
+      <div class="card-label fe">Gemini Pro Prompt Template — Use This Every Time</div>
+      <div class="card-title">The Standard Copy Brief</div>
+      <div class="card-body">Paste this into Gemini Pro at the start of every copywriting session, filling in the brackets:</div>
+      <div class="code-block">You are writing copy for [CLIENT NAME], a [TYPE OF BUSINESS] targeting [AUDIENCE] in Egypt.
+Brand voice: [e.g. confident, direct, energetic — NOT corporate]
+Primary goal of this page: [e.g. get visitor to start free trial]
+Search intent to match: [e.g. someone searching "best online fitness coaching Egypt"]
+
+Write a [SECTION NAME] that:
+— Answers the search intent in the first 2 sentences
+— Uses no filler words or AI-sounding phrases ("In today's world...", "leverage", "game-changer")
+— Includes one specific proof point or stat if available
+— Ends with a direct CTA sentence
+
+Output the copy only. No explanations.</div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════ -->
+<!-- BACKEND -->
+<!-- ════════════════════════════════════════ -->
+<div id="backend" class="section">
+  <div class="page-header">
+    <div>
+      <div class="page-title"><span class="accent-be">BACK</span><br>END TRACK</div>
+      <p style="font-size:13px;color:var(--mid);margin-top:12px;max-width:600px;line-height:1.7;">
+        Schema first. Automate everything automatable. Write custom code only when n8n can't.
+        Every flow is tested end-to-end before the frontend connects to it.
+      </p>
+    </div>
+    <div class="page-meta">
+      TOOLS: SUPABASE · N8N · PAYMOB<br>
+      CUSTOM CODE · GITHUB<br>
+      DEPLOY: VERCEL / RAILWAY<br>
+      RULE: SCHEMA BEFORE FRONTEND
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- SUPABASE STANDARDS -->
+    <div class="section-heading">
+      <span class="sh-tag be">01</span>
+      <span class="sh-name">SUPABASE STANDARDS</span>
+      <span class="sh-note">Schema-first · RLS on everything · naming conventions</span>
+    </div>
+    <div class="grid-2" style="margin-bottom:40px;">
+      <div>
+        <div class="card be-card" style="margin-bottom:16px;">
+          <div class="card-label be">Schema-First Rule</div>
+          <div class="card-title">Database Before UI</div>
+          <div class="card-body">
+            <strong>The schema must be agreed and documented</strong> before the frontend team builds any data-connected component. Both tracks share a <em>schema.md</em> file in the repo root. When a column changes, update the doc and tell the frontend team immediately.
+            <br><br>
+            Schema doc must include: table name, columns, types, relationships, and which n8n flows write to it.
+          </div>
+        </div>
+        <div class="card be-card">
+          <div class="card-label be">RLS — Non-Negotiable</div>
+          <div class="card-title">Row Level Security</div>
+          <div class="card-body">
+            <strong>Enable RLS on every single table.</strong> No exceptions. Even tables that feel "safe" get RLS. The default policy is deny-all. Then explicitly allow what's needed.
+            <br><br>
+            Never use the service role key on the frontend. The anon key is for the browser. The service key stays on the server/n8n only.
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="border-left:3px solid var(--blue);margin-bottom:16px;">
+          <div class="card-label be">Naming Conventions</div>
+          <div class="card-title">Consistent Names</div>
+          <div class="card-body">
+            <table class="schema-table">
+              <tr><th>Type</th><th>Convention</th></tr>
+              <tr><td>Tables</td><td style="color:var(--mid)">snake_case, plural — <em style="color:var(--green)">users, subscriptions</em></td></tr>
+              <tr><td>Columns</td><td style="color:var(--mid)">snake_case — <em style="color:var(--green)">created_at, user_id</em></td></tr>
+              <tr><td>Foreign keys</td><td style="color:var(--mid)">ref_table_id — <em style="color:var(--green)">user_id, plan_id</em></td></tr>
+              <tr><td>Booleans</td><td style="color:var(--mid)">is_ or has_ prefix — <em style="color:var(--green)">is_active</em></td></tr>
+              <tr><td>Timestamps</td><td style="color:var(--mid)">_at suffix — <em style="color:var(--green)">created_at, paid_at</em></td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="card" style="border-left:3px solid var(--blue);">
+          <div class="card-label be">Boilerplate Tables</div>
+          <div class="card-title">Every Client Gets</div>
+          <div class="card-body">
+            Every project starts with these core tables. They're in the boilerplate already — do not rebuild them:
+            <br><br>
+            <em>users</em> — auth.uid(), email, name, created_at<br>
+            <em>subscriptions</em> — user_id, plan_id, status, starts_at, ends_at<br>
+            <em>plans</em> — name, price_egp, features (jsonb), is_active<br>
+            <em>payments</em> — user_id, amount, paymob_ref, status, paid_at
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- N8N WORKFLOW RULES -->
+    <div class="section-heading">
+      <span class="sh-tag be">02</span>
+      <span class="sh-name">N8N WORKFLOW RULES</span>
+      <span class="sh-note">Package · test · document · reuse</span>
+    </div>
+    <div class="grid-2" style="margin-bottom:40px;">
+      <div class="workflow">
+        <div class="wf-step">
+          <div class="wf-num" style="color:var(--be);">1</div>
+          <div class="wf-content">
+            <div class="wf-title">Core Flows — Always Built</div>
+            <div class="wf-body">Every client gets these 4 flows wired from the boilerplate:
+              <br>① <strong>Onboarding:</strong> New signup → write to Supabase → send welcome email
+              <br>② <strong>Payment:</strong> Paymob webhook → verify → update subscription
+              <br>③ <strong>Access Gate:</strong> Check subscription status → allow/deny content
+              <br>④ <strong>Expiry:</strong> Scheduled check → flag expired → send renewal reminder</div>
+            <div class="wf-tools"><span class="wf-tool-tag">n8n</span><span class="wf-tool-tag">Supabase</span><span class="wf-tool-tag">Paymob</span></div>
+          </div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-num" style="color:var(--be);">2</div>
+          <div class="wf-content">
+            <div class="wf-title">Test Every Flow End-to-End</div>
+            <div class="wf-body">Before telling the frontend it's ready: run the full flow manually in n8n test mode. Check the Supabase row was written correctly. Check the email was sent. Check the access was granted. Log "FLOW TESTED ✓" in the task board.</div>
+            <div class="wf-tools"><span class="wf-tool-tag">n8n Test Mode</span></div>
+          </div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-num" style="color:var(--be);">3</div>
+          <div class="wf-content">
+            <div class="wf-title">Export Flow as JSON</div>
+            <div class="wf-body">After each working flow: export as JSON and commit to the repo under <em>/n8n-flows/</em>. This is your backup AND your boilerplate for the next client. Name clearly: <em>onboarding-flow-v1.json</em></div>
+            <div class="wf-tools"><span class="wf-tool-tag">GitHub</span></div>
+          </div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-num" style="color:var(--be);">4</div>
+          <div class="wf-content">
+            <div class="wf-title">Self-Host on Railway (Free)</div>
+            <div class="wf-body">Deploy n8n on Railway's free tier to avoid n8n cloud costs. One Railway project per client is fine. Set WEBHOOK_URL to your Railway URL. Store all credentials as Railway env variables, never hardcode in the flow.</div>
+            <div class="wf-tools"><span class="wf-tool-tag">Railway</span></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card be-card" style="margin-bottom:16px;">
+          <div class="card-label be">Custom Code Rules</div>
+          <div class="card-title">When to Write Code</div>
+          <div class="card-body">
+            <strong>Only write custom code when n8n genuinely can't do it.</strong> If n8n can do it in 3 nodes, do it in n8n. Custom code is for: complex data transformations, edge case business logic, or integrations n8n has no native node for.
+            <br><br>
+            When you do write custom code:<br>
+            <strong>□</strong> One function per file<br>
+            <strong>□</strong> No env variables hardcoded<br>
+            <strong>□</strong> Error handling on every async call<br>
+            <strong>□</strong> Comment what the function does, not how<br>
+            <strong>□</strong> Test with edge cases before handing to FE
+          </div>
+        </div>
+        <div class="card be-card">
+          <div class="card-label be">Environment Variables</div>
+          <div class="card-title">Never in Code</div>
+          <div class="card-body">
+            These <strong>never</strong> appear in code, ever:
+            <div class="code-block">SUPABASE_URL
+SUPABASE_SERVICE_KEY
+PAYMOB_API_KEY
+PAYMOB_INTEGRATION_ID
+N8N_WEBHOOK_SECRET</div>
+            All go in <em>.env</em> (local, gitignored) and your hosting platform's environment config. If a key gets committed to GitHub, rotate it immediately.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DELIVERY CHECKLIST -->
+    <div class="section-heading">
+      <span class="sh-tag be">03</span>
+      <span class="sh-name">BACKEND DELIVERY CHECKLIST</span>
+      <span class="sh-note">Every item must be checked before staging is sent to client</span>
+    </div>
+    <div class="grid-2">
+      <div class="card be-card">
+        <div class="card-label be">Supabase</div>
+        <div class="card-body">
+          <strong>□</strong> RLS enabled on every table<br>
+          <strong>□</strong> All 4 boilerplate tables present and populated<br>
+          <strong>□</strong> Service key is NOT in any frontend file<br>
+          <strong>□</strong> Schema.md is updated and committed<br>
+          <strong>□</strong> At least 1 test user created and working<br>
+          <strong>□</strong> Indexes on high-query columns (user_id, status)<br>
+          <strong>□</strong> Storage buckets have correct policies set
+        </div>
+      </div>
+      <div class="card be-card">
+        <div class="card-label be">n8n + Paymob</div>
+        <div class="card-body">
+          <strong>□</strong> All 4 core flows tested end-to-end<br>
+          <strong>□</strong> Flow JSONs exported and committed to /n8n-flows/<br>
+          <strong>□</strong> Webhook URLs pointing to production Railway instance<br>
+          <strong>□</strong> Paymob switched to LIVE mode (not test)<br>
+          <strong>□</strong> Real 1 EGP test transaction completed and confirmed<br>
+          <strong>□</strong> Error notifications set up — failed payments alert the team<br>
+          <strong>□</strong> Renewal reminder flow scheduled and tested
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════ -->
+<!-- TASK BOARD -->
+<!-- ════════════════════════════════════════ -->
+<div id="taskboard" class="section">
+  <div class="page-header" style="padding-bottom:24px;">
+    <div>
+      <div class="page-title"><span class="accent-green">TASK</span><br>BOARD</div>
+      <p style="font-size:13px;color:var(--mid);margin-top:12px;max-width:500px;line-height:1.7;">
+        Daily scratchpad. Click member names to rename them. Saves to your browser. Use GitHub Projects as the team source of truth.
+      </p>
+    </div>
+    <div class="page-meta">
+      SAVES TO BROWSER STORAGE<br>
+      CLICK NAMES TO RENAME<br>
+      SOURCE OF TRUTH: GITHUB PROJECTS
+    </div>
+  </div>
+
+  <div class="board-controls">
+    <span class="board-filter-label">Filter:</span>
+    <button class="filter-btn active" onclick="filterTasks('all', this)">ALL</button>
+    <button class="filter-btn" onclick="filterTasks('c1', this)">CLIENT 1</button>
+    <button class="filter-btn" onclick="filterTasks('c2', this)">CLIENT 2</button>
+    <button class="filter-btn" onclick="filterTasks('c3', this)">CLIENT 3</button>
+    <button class="filter-btn" onclick="filterTasks('c4', this)">CLIENT 4</button>
+    <button class="filter-btn" onclick="filterTasks('fe', this)">FRONTEND</button>
+    <button class="filter-btn" onclick="filterTasks('be', this)">BACKEND</button>
+    <button class="add-task-btn" onclick="openModal()">+ ADD TASK</button>
+  </div>
+
+  <div class="board" id="board">
+    <div class="member-col" id="col-0">
+      <div class="member-header">
+        <input class="member-name-input" id="member-0" value="MEMBER 1" onblur="saveMemberName(0)" onkeydown="if(event.key==='Enter')this.blur()">
+        <div class="member-stats" id="stats-0">0 done · <span>0 open</span></div>
+      </div>
+      <div class="tasks-area" id="tasks-0"></div>
+    </div>
+    <div class="member-col" id="col-1">
+      <div class="member-header">
+        <input class="member-name-input" id="member-1" value="MEMBER 2" onblur="saveMemberName(1)" onkeydown="if(event.key==='Enter')this.blur()">
+        <div class="member-stats" id="stats-1">0 done · <span>0 open</span></div>
+      </div>
+      <div class="tasks-area" id="tasks-1"></div>
+    </div>
+    <div class="member-col" id="col-2">
+      <div class="member-header">
+        <input class="member-name-input" id="member-2" value="MEMBER 3" onblur="saveMemberName(2)" onkeydown="if(event.key==='Enter')this.blur()">
+        <div class="member-stats" id="stats-2">0 done · <span>0 open</span></div>
+      </div>
+      <div class="tasks-area" id="tasks-2"></div>
+    </div>
+    <div class="member-col" id="col-3">
+      <div class="member-header">
+        <input class="member-name-input" id="member-3" value="MEMBER 4" onblur="saveMemberName(3)" onkeydown="if(event.key==='Enter')this.blur()">
+        <div class="member-stats" id="stats-3">0 done · <span>0 open</span></div>
+      </div>
+      <div class="tasks-area" id="tasks-3"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════ -->
+<!-- SET TASKS -->
+<!-- ════════════════════════════════════════ -->
+<div id="settasks" class="section">
+  <div class="page-header">
+    <div>
+      <div class="page-title"><span class="accent-green">SET</span><br>TASKS</div>
+      <p style="font-size:13px;color:var(--mid);margin-top:12px;max-width:600px;line-height:1.7;">
+        Pre-loaded task templates per phase. Assign any task to a member and it appears on their Task Board column instantly.
+      </p>
+    </div>
+    <div class="page-meta">4 PHASES · 4 TRACKS<br>CLICK ASSIGN → GOES TO TASK BOARD</div>
+  </div>
+
+  <div class="set-task-grid">
+    <div class="phase-selector">
+      <div class="phase-option active" onclick="showPhase('kickoff', this)">Phase 0 — Kick-Off</div>
+      <div class="phase-option" onclick="showPhase('build', this)">Phase 1 — Build</div>
+      <div class="phase-option" onclick="showPhase('qa', this)">Phase 2 — QA & Staging</div>
+      <div class="phase-option" onclick="showPhase('delivery', this)">Phase 3 — Delivery</div>
+      <div class="phase-option" onclick="showPhase('retainer', this)">Phase 4 — Retainer</div>
+    </div>
+
+    <div class="set-tasks-panel" id="set-tasks-panel">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</div>
+
+
+<!-- ADD TASK MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-title">ADD TASK</div>
+    <div class="form-row">
+      <label class="form-label">Task Description</label>
+      <input class="form-input" id="task-title-input" placeholder="e.g. Build hero section — Client 2">
+    </div>
+    <div class="form-row">
+      <label class="form-label">Assign To</label>
+      <select class="form-select" id="task-member-select">
+        <option value="0">Member 1</option>
+        <option value="1">Member 2</option>
+        <option value="2">Member 3</option>
+        <option value="3">Member 4</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label class="form-label">Track</label>
+      <select class="form-select" id="task-track-select">
+        <option value="fe">Frontend</option>
+        <option value="be">Backend</option>
+        <option value="sales">Sales / Outreach</option>
+        <option value="admin">Admin</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label class="form-label">Client</label>
+      <select class="form-select" id="task-client-select">
+        <option value="c1">Client 1</option>
+        <option value="c2">Client 2</option>
+        <option value="c3">Client 3</option>
+        <option value="c4">Client 4</option>
+        <option value="">No specific client</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" onclick="addTask()">Add to Board</button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+// ── NAV ──
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── TASK BOARD ──
+let tasks = {};
+let memberNames = ['MEMBER 1','MEMBER 2','MEMBER 3','MEMBER 4'];
+let activeFilter = 'all';
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem('pl_tasks');
+    if (saved) tasks = JSON.parse(saved);
+    const names = localStorage.getItem('pl_names');
+    if (names) memberNames = JSON.parse(names);
+    memberNames.forEach((n, i) => {
+      const el = document.getElementById('member-' + i);
+      if (el) el.value = n;
+    });
+    // Sync member select options
+    syncMemberSelect();
+  } catch(e) {}
+}
+
+function saveData() {
+  try {
+    localStorage.setItem('pl_tasks', JSON.stringify(tasks));
+    localStorage.setItem('pl_names', JSON.stringify(memberNames));
+  } catch(e) {}
+}
+
+function saveMemberName(idx) {
+  const el = document.getElementById('member-' + idx);
+  memberNames[idx] = el.value.toUpperCase() || 'MEMBER ' + (idx+1);
+  el.value = memberNames[idx];
+  saveData();
+  syncMemberSelect();
+}
+
+function syncMemberSelect() {
+  const sel = document.getElementById('task-member-select');
+  if (!sel) return;
+  memberNames.forEach((n, i) => {
+    if (sel.options[i]) sel.options[i].text = n;
+  });
+}
+
+function renderBoard() {
+  for (let m = 0; m < 4; m++) {
+    const area = document.getElementById('tasks-' + m);
+    if (!area) continue;
+    area.innerHTML = '';
+    const memberTasks = Object.values(tasks).filter(t => t.member == m);
+    let done = 0, open = 0;
+    memberTasks.forEach(t => {
+      if (activeFilter !== 'all' && t.client !== activeFilter && t.track !== activeFilter) return;
+      if (t.done) done++; else open++;
+      area.innerHTML += renderTask(t);
+    });
+    // Count all for stats
+    const allDone = memberTasks.filter(t => t.done).length;
+    const allOpen = memberTasks.filter(t => !t.done).length;
+    const stats = document.getElementById('stats-' + m);
+    if (stats) stats.innerHTML = allDone + ' done · <span>' + allOpen + ' open</span>';
+  }
+}
+
+function renderTask(t) {
+  const trackTag = `<span class="task-tag tag-${t.track}">${t.track.toUpperCase()}</span>`;
+  const clientTag = t.client ? `<span class="task-tag tag-${t.client}">${t.client.toUpperCase()}</span>` : '';
+  return `<div class="task-card ${t.done ? 'done' : ''}" id="tc-${t.id}">
+    <div class="task-header-row">
+      <div class="task-check ${t.done ? 'checked' : ''}" onclick="toggleTask('${t.id}')"></div>
+      <div class="task-title">${t.title}</div>
+      <div class="task-delete" onclick="deleteTask('${t.id}')">×</div>
+    </div>
+    <div class="task-meta">${trackTag}${clientTag}</div>
+  </div>`;
+}
+
+function toggleTask(id) {
+  if (tasks[id]) { tasks[id].done = !tasks[id].done; saveData(); renderBoard(); }
+}
+
+function deleteTask(id) {
+  delete tasks[id];
+  saveData();
+  renderBoard();
+}
+
+function filterTasks(filter, btn) {
+  activeFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderBoard();
+}
+
+// ── MODAL ──
+function openModal() { document.getElementById('modal').classList.add('open'); }
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+function addTask(titleOverride, memberOverride, trackOverride, clientOverride) {
+  const title = titleOverride || document.getElementById('task-title-input').value.trim();
+  if (!title) return;
+  const member = memberOverride !== undefined ? memberOverride : document.getElementById('task-member-select').value;
+  const track = trackOverride || document.getElementById('task-track-select').value;
+  const client = clientOverride !== undefined ? clientOverride : document.getElementById('task-client-select').value;
+  const id = 't' + Date.now() + Math.random().toString(36).substr(2,5);
+  tasks[id] = { id, title, member: parseInt(member), track, client, done: false };
+  saveData();
+  renderBoard();
+  if (!titleOverride) {
+    document.getElementById('task-title-input').value = '';
+    closeModal();
+  }
+}
+
+// ── SET TASKS ──
+const setTasksData = {
+  kickoff: {
+    label: 'Phase 0 — Kick-Off',
+    tasks: [
+      { title: 'Collect complete asset checklist from client', track: 'admin' },
+      { title: 'Document brand colours + typography', track: 'fe' },
+      { title: 'Get logo in SVG format from client', track: 'fe' },
+      { title: 'Collect all copy / written content from client', track: 'admin' },
+      { title: 'Write section-by-section scope doc', track: 'admin' },
+      { title: 'Assign Project Lead for this client', track: 'admin' },
+      { title: 'Create GitHub repo for client project', track: 'be' },
+      { title: 'Create GitHub Projects board for client', track: 'admin' },
+      { title: 'Set up Supabase project + write schema.md', track: 'be' },
+      { title: 'Set delivery deadline date internally', track: 'admin' },
+    ]
+  },
+  build: {
+    label: 'Phase 1 — Build',
+    tasks: [
+      { title: 'Clone boilerplate repo + apply client brand', track: 'fe' },
+      { title: 'Build Section 1 — Hero (with AG rules)', track: 'fe' },
+      { title: 'Build Section 2 — Features / About', track: 'fe' },
+      { title: 'Build Section 3 — Pricing / Packages', track: 'fe' },
+      { title: 'Build Section 4 — Testimonials / Social Proof', track: 'fe' },
+      { title: 'Build Section 5 — CTA / Footer', track: 'fe' },
+      { title: 'Mobile responsive pass — test at 375px + 768px', track: 'fe' },
+      { title: 'Configure Supabase tables + RLS policies', track: 'be' },
+      { title: 'Build n8n Onboarding Flow + test', track: 'be' },
+      { title: 'Build n8n Payment Webhook Flow + test', track: 'be' },
+      { title: 'Build n8n Access Gate Flow + test', track: 'be' },
+      { title: 'Build n8n Renewal Reminder Flow + test', track: 'be' },
+      { title: 'Configure Paymob in TEST mode + verify', track: 'be' },
+      { title: 'Connect frontend to Supabase auth', track: 'be' },
+      { title: 'Export all n8n flow JSONs to /n8n-flows/', track: 'be' },
+    ]
+  },
+  qa: {
+    label: 'Phase 2 — QA & Staging',
+    tasks: [
+      { title: 'Deploy staging URL (Vercel)', track: 'be' },
+      { title: 'All 4 members: full user journey walkthrough', track: 'admin' },
+      { title: 'Create bug log doc + list all issues found', track: 'admin' },
+      { title: 'Fix all critical bugs (broken flows, layout breaks)', track: 'fe' },
+      { title: 'Fix all critical backend issues', track: 'be' },
+      { title: 'Re-test all 4 n8n flows after fixes', track: 'be' },
+      { title: 'Check all Supabase RLS policies one more time', track: 'be' },
+      { title: 'Performance check — images optimized, no slow loads', track: 'fe' },
+      { title: 'Send staging URL to client via revision doc', track: 'admin' },
+      { title: 'Implement client revision round 1', track: 'fe' },
+    ]
+  },
+  delivery: {
+    label: 'Phase 3 — Delivery',
+    tasks: [
+      { title: 'Collect final 50% payment before domain goes live', track: 'admin' },
+      { title: 'Switch Paymob from TEST to LIVE mode', track: 'be' },
+      { title: 'Complete 1 EGP real live transaction test', track: 'be' },
+      { title: 'Point domain + configure SSL certificate', track: 'be' },
+      { title: 'Final cross-browser test (Chrome, Safari, mobile)', track: 'fe' },
+      { title: 'Confirm live URL working with client present', track: 'admin' },
+      { title: 'Collect testimonial (text or video) on launch day', track: 'admin' },
+      { title: 'Write case study + publish on portfolio within 48h', track: 'admin' },
+      { title: 'Send retainer pitch to client (1 week after launch)', track: 'sales' },
+    ]
+  },
+  retainer: {
+    label: 'Phase 4 — Retainer',
+    tasks: [
+      { title: 'Send monthly retainer invoice on time', track: 'admin' },
+      { title: 'Monitor uptime + respond to issues within 24h', track: 'be' },
+      { title: 'Monthly retainer: minor content updates', track: 'fe' },
+      { title: 'Monitor Supabase usage (stay within free tier)', track: 'be' },
+      { title: 'Monthly performance report to client', track: 'admin' },
+      { title: 'Ask for referral from satisfied client', track: 'sales' },
+    ]
+  }
+};
+
+let currentPhase = 'kickoff';
+
+function showPhase(phase, btn) {
+  currentPhase = phase;
+  document.querySelectorAll('.phase-option').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  renderSetTasks(phase);
+}
+
+function renderSetTasks(phase) {
+  const panel = document.getElementById('set-tasks-panel');
+  const data = setTasksData[phase];
+  if (!data) return;
+  // Client selector
+  let html = `
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--gray2);">
+      <span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--dim);letter-spacing:0.18em;text-transform:uppercase;">For Client:</span>
+      <select class="form-select" id="set-client-sel" style="width:140px;">
+        <option value="c1">Client 1</option>
+        <option value="c2">Client 2</option>
+        <option value="c3">Client 3</option>
+        <option value="c4">Client 4</option>
+        <option value="">None</option>
+      </select>
+    </div>`;
+  data.tasks.forEach((t, i) => {
+    const trackTag = `<span class="task-tag tag-${t.track}" style="font-size:8px;">${t.track.toUpperCase()}</span>`;
+    html += `<div class="set-task-item">
+      <div class="task-meta" style="margin-top:0;">${trackTag}</div>
+      <div class="set-task-text">${t.title}</div>
+      <select class="assign-select" id="ast-${i}">
+        ${memberNames.map((n,idx) => `<option value="${idx}">${n}</option>`).join('')}
+      </select>
+      <button class="assign-btn" id="abtn-${i}" onclick="assignSetTask(${i}, '${t.title}', '${t.track}')">ASSIGN</button>
+    </div>`;
+  });
+  panel.innerHTML = html;
+}
+
+function assignSetTask(idx, title, track) {
+  const memberIdx = document.getElementById('ast-' + idx).value;
+  const client = document.getElementById('set-client-sel').value;
+  addTask(title, memberIdx, track, client);
+  const btn = document.getElementById('abtn-' + idx);
+  btn.textContent = '✓ ASSIGNED';
+  btn.classList.add('assigned');
+  setTimeout(() => { btn.textContent = 'ASSIGN'; btn.classList.remove('assigned'); }, 2000);
+}
+
+// ── INIT ──
+window.addEventListener('load', () => {
+  loadData();
+  renderBoard();
+  renderSetTasks('kickoff');
+});
+
+// Close modal on overlay click
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+</script>
+
+</body>
+</html>
