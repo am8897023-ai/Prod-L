@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Production Line — Team Guideline v1</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -43,6 +44,20 @@ nav {
   border-right: 1px solid var(--gray2);
   margin-right: 8px;
   white-space: nowrap;
+  display: flex; align-items: center; gap: 10px;
+}
+.connection-status {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--gray3); flex-shrink: 0;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.connection-status.connected {
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+}
+.connection-status.error {
+  background: var(--orange);
+  box-shadow: 0 0 8px var(--orange);
 }
 .nav-tab {
   font-family: 'DM Mono', monospace;
@@ -395,7 +410,7 @@ nav {
 
 <!-- NAV -->
 <nav>
-  <div class="nav-logo">PROD LINE v1</div>
+  <div class="nav-logo"><span class="connection-status" id="conn-status"></span> PROD LINE v1</div>
   <button class="nav-tab active" onclick="showSection('overview', this)">Overview</button>
   <button class="nav-tab" onclick="showSection('frontend', this)">Frontend</button>
   <button class="nav-tab be-tab" onclick="showSection('backend', this)">Backend</button>
@@ -1084,13 +1099,13 @@ N8N_WEBHOOK_SECRET</div>
     <div>
       <div class="page-title"><span class="accent-green">TASK</span><br>BOARD</div>
       <p style="font-size:13px;color:var(--mid);margin-top:12px;max-width:500px;line-height:1.7;">
-        Daily scratchpad. Click member names to rename them. Saves to your browser. Use GitHub Projects as the team source of truth.
+        Daily scratchpad. Click member names to rename them. <span style="color:var(--green);">Live Supabase sync — all team members see changes instantly.</span>
       </p>
     </div>
     <div class="page-meta">
-      SAVES TO BROWSER STORAGE<br>
+      SUPABASE REAL-TIME SYNC<br>
       CLICK NAMES TO RENAME<br>
-      SOURCE OF TRUTH: GITHUB PROJECTS
+      LIVE UPDATES FOR ALL MEMBERS
     </div>
   </div>
 
@@ -1214,6 +1229,15 @@ N8N_WEBHOOK_SECRET</div>
 
 
 <script>
+// ── SUPABASE CONFIG ──
+const SUPABASE_URL = 'https://wxrrizecslkbmtvqtmfr.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_oNKyijJfMWQ0nKDAahlFsA_FCxLMaed';
+
+let supabase = null;
+let tasks = [];
+let memberNames = ['MEMBER 1','MEMBER 2','MEMBER 3','MEMBER 4'];
+let activeFilter = 'all';
+
 // ── NAV ──
 function showSection(id, btn) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -1222,92 +1246,135 @@ function showSection(id, btn) {
   btn.classList.add('active');
 }
 
-// ── TASK BOARD ──
-let tasks = {};
-let memberNames = ['MEMBER 1','MEMBER 2','MEMBER 3','MEMBER 4'];
-let activeFilter = 'all';
+// ── CONNECTION STATUS ──
+function updateConnectionStatus(status) {
+  const el = document.getElementById('conn-status');
+  if (!el) return;
+  el.classList.remove('connected', 'error');
+  if (status === 'connected') el.classList.add('connected');
+  if (status === 'error') el.classList.add('error');
+}
 
-function loadData() {
+// ── SUPABASE INIT ──
+async function initSupabase() {
   try {
-    const saved = localStorage.getItem('pl_tasks');
-    if (saved) tasks = JSON.parse(saved);
-    const names = localStorage.getItem('pl_names');
-    if (names) memberNames = JSON.parse(names);
-    memberNames.forEach((n, i) => {
-      const el = document.getElementById('member-' + i);
-      if (el) el.value = n;
-    });
-    // Sync member select options
+    const { createClient } = window.supabase;
+    supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    await loadTasks();
+    updateConnectionStatus('connected');
+
+    // Real-time subscription: auto-refresh when any team member changes tasks
+    supabase
+      .channel('tasks-realtime')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'tasks' }, () => {
+        loadTasks();
+      })
+      .subscribe();
+
+    console.log('✓ Supabase connected with real-time sync');
+  } catch (err) {
+    console.error('Supabase init error:', err);
+    updateConnectionStatus('error');
+  }
+}
+
+// ── LOAD TASKS FROM SUPABASE ──
+async function loadTasks() {
+  try {
+    const { data, error } = await supabase
+      .from('tasks')
+      .select('*')
+      .order('created_at', { ascending: true });
+    if (error) throw error;
+    tasks = data || [];
+    renderBoard();
     syncMemberSelect();
-  } catch(e) {}
+  } catch (err) {
+    console.error('Error loading tasks:', err);
+    updateConnectionStatus('error');
+  }
 }
 
-function saveData() {
-  try {
-    localStorage.setItem('pl_tasks', JSON.stringify(tasks));
-    localStorage.setItem('pl_names', JSON.stringify(memberNames));
-  } catch(e) {}
+// ── HTML ESCAPE HELPER ──
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
 }
 
-function saveMemberName(idx) {
-  const el = document.getElementById('member-' + idx);
-  memberNames[idx] = el.value.toUpperCase() || 'MEMBER ' + (idx+1);
-  el.value = memberNames[idx];
-  saveData();
-  syncMemberSelect();
-}
-
-function syncMemberSelect() {
-  const sel = document.getElementById('task-member-select');
-  if (!sel) return;
-  memberNames.forEach((n, i) => {
-    if (sel.options[i]) sel.options[i].text = n;
-  });
-}
-
+// ── RENDER BOARD ──
 function renderBoard() {
   for (let m = 0; m < 4; m++) {
     const area = document.getElementById('tasks-' + m);
     if (!area) continue;
     area.innerHTML = '';
-    const memberTasks = Object.values(tasks).filter(t => t.member == m);
-    let done = 0, open = 0;
-    memberTasks.forEach(t => {
-      if (activeFilter !== 'all' && t.client !== activeFilter && t.track !== activeFilter) return;
-      if (t.done) done++; else open++;
-      area.innerHTML += renderTask(t);
+
+    const memberTasks = tasks.filter(t => t.assigned_to === m);
+    const filtered = memberTasks.filter(t => {
+      if (activeFilter === 'all') return true;
+      return t.track === activeFilter || t.client === activeFilter;
     });
-    // Count all for stats
+
     const allDone = memberTasks.filter(t => t.done).length;
     const allOpen = memberTasks.filter(t => !t.done).length;
     const stats = document.getElementById('stats-' + m);
-    if (stats) stats.innerHTML = allDone + ' done · <span>' + allOpen + ' open</span>';
+    if (stats) stats.innerHTML = allDone + ' done · <span style="color:var(--green);">' + allOpen + ' open</span>';
+
+    filtered.forEach(t => {
+      area.innerHTML += renderTask(t);
+    });
   }
 }
 
 function renderTask(t) {
-  const trackTag = `<span class="task-tag tag-${t.track}">${t.track.toUpperCase()}</span>`;
-  const clientTag = t.client ? `<span class="task-tag tag-${t.client}">${t.client.toUpperCase()}</span>` : '';
+  const trackTag = t.track ? `<span class="task-tag tag-${t.track}">${escapeHtml(t.track.toUpperCase())}</span>` : '';
+  const clientTag = t.client ? `<span class="task-tag tag-${t.client}">${escapeHtml(t.client.toUpperCase())}</span>` : '';
   return `<div class="task-card ${t.done ? 'done' : ''}" id="tc-${t.id}">
     <div class="task-header-row">
-      <div class="task-check ${t.done ? 'checked' : ''}" onclick="toggleTask('${t.id}')"></div>
-      <div class="task-title">${t.title}</div>
-      <div class="task-delete" onclick="deleteTask('${t.id}')">×</div>
+      <div class="task-check ${t.done ? 'checked' : ''}" onclick="toggleTask(${t.id})"></div>
+      <div class="task-title">${escapeHtml(t.title)}</div>
+      <div class="task-delete" onclick="deleteTask(${t.id})">×</div>
     </div>
     <div class="task-meta">${trackTag}${clientTag}</div>
   </div>`;
 }
 
-function toggleTask(id) {
-  if (tasks[id]) { tasks[id].done = !tasks[id].done; saveData(); renderBoard(); }
+// ── TOGGLE TASK ──
+async function toggleTask(taskId) {
+  const task = tasks.find(t => t.id === taskId);
+  if (!task || !supabase) return;
+  try {
+    const { error } = await supabase
+      .from('tasks')
+      .update({ done: !task.done })
+      .eq('id', taskId);
+    if (error) throw error;
+    // Real-time subscription will trigger reload
+  } catch (err) {
+    console.error('Error toggling task:', err);
+  }
 }
 
-function deleteTask(id) {
-  delete tasks[id];
-  saveData();
-  renderBoard();
+// ── DELETE TASK ──
+async function deleteTask(taskId) {
+  if (!supabase) return;
+  try {
+    const { error } = await supabase
+      .from('tasks')
+      .delete()
+      .eq('id', taskId);
+    if (error) throw error;
+    // Real-time subscription will trigger reload
+  } catch (err) {
+    console.error('Error deleting task:', err);
+  }
 }
 
+// ── FILTER ──
 function filterTasks(filter, btn) {
   activeFilter = filter;
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -1319,23 +1386,65 @@ function filterTasks(filter, btn) {
 function openModal() { document.getElementById('modal').classList.add('open'); }
 function closeModal() { document.getElementById('modal').classList.remove('open'); }
 
-function addTask(titleOverride, memberOverride, trackOverride, clientOverride) {
+// ── ADD TASK ──
+async function addTask(titleOverride, memberOverride, trackOverride, clientOverride) {
   const title = titleOverride || document.getElementById('task-title-input').value.trim();
-  if (!title) return;
-  const member = memberOverride !== undefined ? memberOverride : document.getElementById('task-member-select').value;
+  if (!title || !supabase) return;
+  const member = memberOverride !== undefined ? parseInt(memberOverride) : parseInt(document.getElementById('task-member-select').value);
   const track = trackOverride || document.getElementById('task-track-select').value;
   const client = clientOverride !== undefined ? clientOverride : document.getElementById('task-client-select').value;
-  const id = 't' + Date.now() + Math.random().toString(36).substr(2,5);
-  tasks[id] = { id, title, member: parseInt(member), track, client, done: false };
-  saveData();
-  renderBoard();
-  if (!titleOverride) {
-    document.getElementById('task-title-input').value = '';
-    closeModal();
+  try {
+    const { error } = await supabase
+      .from('tasks')
+      .insert([{ title, assigned_to: member, track, client: client || null, done: false }]);
+    if (error) throw error;
+    if (!titleOverride) {
+      document.getElementById('task-title-input').value = '';
+      closeModal();
+    }
+    // Real-time subscription will trigger reload
+  } catch (err) {
+    console.error('Error adding task:', err);
+    alert('Error adding task: ' + err.message);
   }
 }
 
-// ── SET TASKS ──
+// ── MEMBER NAMES (localStorage) ──
+function loadMemberNames() {
+  try {
+    const names = localStorage.getItem('pl_names');
+    if (names) memberNames = JSON.parse(names);
+    memberNames.forEach((n, i) => {
+      const el = document.getElementById('member-' + i);
+      if (el) el.value = n;
+    });
+  } catch(e) {}
+}
+
+function saveMemberName(idx) {
+  const el = document.getElementById('member-' + idx);
+  memberNames[idx] = el.value.toUpperCase() || 'MEMBER ' + (idx + 1);
+  el.value = memberNames[idx];
+  try { localStorage.setItem('pl_names', JSON.stringify(memberNames)); } catch(e) {}
+  syncMemberSelect();
+}
+
+function syncMemberSelect() {
+  const sel = document.getElementById('task-member-select');
+  if (!sel) return;
+  memberNames.forEach((n, i) => {
+    if (sel.options[i]) sel.options[i].text = n;
+  });
+  const setSelects = document.querySelectorAll('[id^="ast-"]');
+  setSelects.forEach(s => {
+    const idx = parseInt(s.id.replace('ast-', ''));
+    memberNames.forEach((n, i) => {
+      if (s.options[i]) s.options[i].text = n;
+    });
+  });
+}
+
+// ── SET TASKS DATA ──
 const setTasksData = {
   kickoff: {
     label: 'Phase 0 — Kick-Off',
@@ -1427,7 +1536,6 @@ function renderSetTasks(phase) {
   const panel = document.getElementById('set-tasks-panel');
   const data = setTasksData[phase];
   if (!data) return;
-  // Client selector
   let html = `
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--gray2);">
       <span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--dim);letter-spacing:0.18em;text-transform:uppercase;">For Client:</span>
@@ -1447,13 +1555,16 @@ function renderSetTasks(phase) {
       <select class="assign-select" id="ast-${i}">
         ${memberNames.map((n,idx) => `<option value="${idx}">${n}</option>`).join('')}
       </select>
-      <button class="assign-btn" id="abtn-${i}" onclick="assignSetTask(${i}, '${t.title}', '${t.track}')">ASSIGN</button>
+      <button class="assign-btn" id="abtn-${i}" onclick="assignSetTask(${i})">ASSIGN</button>
     </div>`;
   });
   panel.innerHTML = html;
 }
 
-function assignSetTask(idx, title, track) {
+function assignSetTask(idx) {
+  const data = setTasksData[currentPhase];
+  if (!data || !data.tasks[idx]) return;
+  const { title, track } = data.tasks[idx];
   const memberIdx = document.getElementById('ast-' + idx).value;
   const client = document.getElementById('set-client-sel').value;
   addTask(title, memberIdx, track, client);
@@ -1464,9 +1575,9 @@ function assignSetTask(idx, title, track) {
 }
 
 // ── INIT ──
-window.addEventListener('load', () => {
-  loadData();
-  renderBoard();
+window.addEventListener('load', async () => {
+  loadMemberNames();
+  await initSupabase();
   renderSetTasks('kickoff');
 });
 
